@@ -1,0 +1,1 @@
+console.log("Hello, Drizzle ORM with TypeScript!")
