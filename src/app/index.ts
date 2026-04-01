@@ -1,15 +1,13 @@
 import express from "express";
 import type { Express } from "express";
+import { authRouter } from "./auth/routes";
 
 export function createApplication(): Express {
   const app = express();
 
-  //middleware
+  app.use(express.json());
 
-  //routes
-  app.use("/", (req, res) => {
-    return res.json({ message: "Hello server is healthy" });
-  });
+  app.use('/auth', authRouter);
 
   return app;
 }
